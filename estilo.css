@@ -1,0 +1,291 @@
+/* Cores num só sítio: muda aqui e muda na página toda. */
+:root {
+  --pinheiro: #17473a;
+  --vermelho: #b8242b;
+  --dourado: #f2c14e;
+  --neve: #e3edef;
+  --papel: #ffffff;
+  --tinta: #21302b;
+  --cinza: #55645f;
+  --letra-titulo: "Berkshire Swash", Georgia, serif;
+  --letra-texto: "Nunito", system-ui, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  color: var(--tinta);
+  background: var(--neve);
+  font-family: var(--letra-texto);
+  font-size: 1.0625rem;
+  line-height: 1.5;
+}
+
+h1, h2, h3, p {
+  margin: 0;
+}
+
+h1, h2, h3 {
+  font-family: var(--letra-titulo);
+  font-weight: 400;
+  line-height: 1.15;
+}
+
+main {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 20px 16px 40px;
+}
+
+/* ---------- Cabeçalho ---------- */
+
+/* Um céu de pinheiro com flocos: cada gradiente desenha um floco,
+   e o padrão repete-se de 90 em 90 px. */
+.topo {
+  position: relative;
+  padding: 28px 16px 52px;
+  color: var(--papel);
+  background-color: var(--pinheiro);
+  background-image:
+    radial-gradient(circle at 20% 30%, rgb(255 255 255 / 55%) 2px, transparent 2.5px),
+    radial-gradient(circle at 70% 75%, rgb(255 255 255 / 35%) 3px, transparent 3.5px);
+  background-size: 90px 90px;
+  text-align: center;
+}
+
+/* Os montinhos de neve: meios círculos da cor da página, lado a lado. */
+.topo::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: -1px;
+  left: 0;
+  height: 22px;
+  background: radial-gradient(circle at 50% 100%, var(--neve) 21px, transparent 21.5px)
+    center bottom / 40px 22px repeat-x;
+}
+
+.topo-nome {
+  font-size: clamp(2.25rem, 10vw, 4rem);
+}
+
+.topo-nome img {
+  display: block;
+  width: min(100%, 300px); /* nunca mais largo do que o ecrã */
+  height: auto;            /* mantém as proporções */
+  margin: 0 auto;
+}
+
+.topo-lema {
+  margin-top: 12px;
+  font-size: 1.1875rem;
+}
+
+/* ---------- Mensagem de abertura ---------- */
+
+/* Uma carta com moldura às riscas, como um bastão de açúcar.
+   São dois fundos: o branco por dentro e as riscas só na zona da borda. */
+.abertura {
+  padding: 22px 20px;
+  background:
+    linear-gradient(var(--papel), var(--papel)) padding-box,
+    repeating-linear-gradient(-45deg,
+      var(--vermelho) 0 10px, var(--papel) 10px 20px) border-box;
+  border: 8px solid transparent;
+  border-radius: 16px;
+}
+
+.abertura h2 {
+  color: var(--vermelho);
+  font-size: 1.75rem;
+}
+
+.abertura p {
+  max-width: 60ch;
+  margin-top: 12px;
+}
+
+.titulo-secao {
+  margin: 36px 0 16px;
+  color: var(--pinheiro);
+  font-size: 2rem;
+  text-align: center;
+}
+
+/* ---------- Catálogo ---------- */
+
+/* Uma coluna no telemóvel; mais colunas quando há largura para isso. */
+.catalogo {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 18px;
+}
+
+.cartao {
+  --embrulho: var(--vermelho); /* a cor do papel de embrulho deste cartão */
+  position: relative; /* para o carimbo se posicionar em relação ao cartão */
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  padding: 50px 20px 20px;
+  background: var(--fundo, none) right 14px bottom 78px / 110px no-repeat var(--papel);
+  border-radius: 16px;
+  box-shadow: 0 3px 10px rgb(23 71 58 / 18%);
+}
+
+/* De dois em dois cartões, o embrulho é verde. */
+.cartao:nth-child(even) {
+  --embrulho: var(--pinheiro);
+}
+
+/* A faixa de papel de embrulho às bolinhas, no topo do cartão. */
+.cartao::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+  height: 34px;
+  background-color: var(--embrulho);
+  background-image: radial-gradient(circle, var(--dourado) 2.5px, transparent 3px);
+  background-size: 17px 17px;
+}
+
+.cartao-categoria {
+  color: var(--cinza);
+  font-size: 0.9375rem;
+  font-weight: 700;
+}
+
+.cartao-titulo {
+  color: var(--embrulho);
+  font-size: 1.75rem;
+}
+
+.cartao-descricao {
+  margin: 8px 0 18px;
+}
+
+/* A etiqueta de prenda: o clip-path corta o bico à esquerda.
+   "margin-top: auto" empurra-a para o fundo do cartão. */
+.cartao-preco {
+  width: fit-content;
+  margin-top: auto;
+  padding: 6px 16px 6px 34px;
+  background: radial-gradient(circle at 20px 50%, var(--papel) 4px, var(--dourado) 4.5px);
+  clip-path: polygon(16px 0, 100% 0, 100% 100%, 16px 100%, 0 50%);
+  font-size: 1.1875rem;
+  font-weight: 700;
+}
+
+.cartao-botao {
+  min-height: 48px; /* tamanho confortável para o dedo */
+  margin-top: 16px;
+  color: var(--papel);
+  background: var(--embrulho);
+  border: 0;
+  border-radius: 24px;
+  font: 700 1.0625rem var(--letra-texto);
+  cursor: pointer;
+}
+
+.cartao-botao:active {
+  transform: translateY(2px);
+}
+
+.cartao-botao:focus-visible {
+  outline: 3px solid var(--tinta);
+  outline-offset: 3px;
+}
+
+.cartao-botao:disabled {
+  color: var(--cinza);
+  background: var(--neve);
+  cursor: default;
+}
+
+.cartao[data-categoria="Casa"] { --fundo: url("./img/fundo-casa.svg"); }
+.cartao[data-categoria="Nala"] { --fundo: url("./img/fundo-nala.svg"); }
+.cartao[data-categoria="Família"] { --fundo: url("./img/fundo-familia.svg"); }
+.cartao[data-categoria="Cozinha"] { --fundo: url("./img/fundo-cozinha.svg"); }
+.cartao[data-categoria="Especial"] { --fundo: url("./img/fundo-especial.svg"); }
+.cartao[data-categoria="Passeios"] { --fundo: url("./img/fundo-passeios.svg"); }
+
+/* ---------- Carimbo ---------- */
+
+/* Aparece quando o cartão tem também a classe "resgatado":
+   <article class="cartao resgatado"> */
+.cartao.resgatado::after {
+  content: "RESGATADO";
+  position: absolute;
+  top: 48%;
+  left: 50%;
+  padding: 4px 14px;
+  color: var(--vermelho);
+  background: rgb(255 255 255 / 90%);
+  border: 5px solid var(--vermelho);
+  border-radius: 10px;
+  font-size: 2rem;
+  font-weight: 700;
+  line-height: 1.2;
+  transform: translate(-50%, -50%) rotate(-12deg);
+  animation: carimbar 0.25s ease-in;
+}
+
+.cartao.resgatado .cartao-titulo,
+.cartao.resgatado .cartao-descricao,
+.cartao.resgatado .cartao-preco {
+  opacity: 0.45;
+}
+
+@keyframes carimbar {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -50%) rotate(-12deg) scale(2);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cartao.resgatado::after {
+    animation: none;
+  }
+}
+
+/* ---------- Gata ---------- */
+
+.gata {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin-top: 36px;
+  padding: 20px;
+  background: var(--papel);
+  border-radius: 16px;
+  box-shadow: 0 3px 10px rgb(23 71 58 / 18%);
+}
+
+.gata img {
+  flex-shrink: 0;
+  width: 112px;
+  height: 112px;
+  object-fit: cover; /* corta a foto em vez de a esticar */
+  border: 5px solid var(--dourado);
+  border-radius: 50%;
+}
+
+.gata h2 {
+  color: var(--vermelho);
+  font-size: 1.75rem;
+}
+
+/* ---------- Rodapé ---------- */
+
+.rodape {
+  padding: 24px 16px;
+  color: var(--papel);
+  background: var(--pinheiro);
+  text-align: center;
+}

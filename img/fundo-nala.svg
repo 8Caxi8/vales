@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
+  <!-- muda a opacidade aqui: 0 é invisível, 1 é cor cheia -->
+  <g opacity="0.16"><g fill="#17473a" transform="translate(8 8) scale(.165)"><path d="M320 205C410 205 448 262 504 328C578 410 574 526 470 540C410 548 372 526 320 526C268 526 230 548 170 540C66 526 62 410 136 328C192 262 230 205 320 205Z"/><ellipse cx="98" cy="218" rx="52" ry="70" transform="rotate(-28 98 218)"/><ellipse cx="236" cy="104" rx="52" ry="70" transform="rotate(-9 236 104)"/><ellipse cx="404" cy="104" rx="52" ry="70" transform="rotate(9 404 104)"/><ellipse cx="542" cy="218" rx="52" ry="70" transform="rotate(28 542 218)"/></g></g>
+</svg>

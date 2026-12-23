@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
+  <!-- muda a opacidade aqui: 0 é invisível, 1 é cor cheia -->
+  <g opacity="0.16"><g fill="none" stroke="#17473a" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"><path d="M6 100L46 34L72 78"/><path d="M58 100L82 60L114 100Z"/><path d="M6 100H114"/><path d="M34 54L46 62L57 53"/><circle cx="90" cy="28" r="11"/></g></g>
+</svg>
