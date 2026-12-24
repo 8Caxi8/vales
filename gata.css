@@ -1,0 +1,107 @@
+/* ---------- A Nala desenhada, sentada em cima da carta ---------- */
+
+.abertura {
+  position: relative;  /* a gata posiciona-se em relação à carta */
+  margin-top: 72px;    /* espaço para ela se sentar */
+}
+
+.nala {
+  /* As cores da Nala, tiradas das fotos */
+  --pelo: #e0c09c;
+  --castanho: #a47c5f;
+  --branco: #fffaf4;
+  --sombra: #e6d8c8;
+  --rosa: #f2b3ae;
+  --escuro: #4a3a32;
+  --olhos: #7db4d6;
+  position: absolute;
+  right: 14px;
+  bottom: calc(100% - 4px); /* pousa na borda de cima da carta */
+  width: 92px;
+  padding: 0;
+  background: none;
+  border: 0;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.nala svg {
+  display: block;
+  width: 100%;
+  overflow: visible;
+}
+
+.nala:focus-visible {
+  outline: 3px solid var(--dourado);
+  border-radius: 12px;
+}
+
+/* A cauda abana e os olhos piscam, sempre. */
+.nala-cauda {
+  transform-origin: 68px 102px;
+  animation: abanar 2.4s ease-in-out infinite alternate;
+}
+
+.nala-olhos {
+  transform-origin: 50px 49px;
+  animation: piscar 4.5s infinite;
+}
+
+/* Só quando se carrega nela. */
+.nala.a-miar svg {
+  animation: saltar 0.45s ease-out;
+}
+
+.nala-boca-aberta {
+  opacity: 0;
+}
+
+.nala.a-miar .nala-boca-aberta {
+  opacity: 1;
+}
+
+.nala-balao {
+  position: absolute;
+  right: 88px;
+  bottom: 48px;
+  width: max-content;
+  max-width: 190px;
+  padding: 8px 14px;
+  color: var(--tinta);
+  background: var(--papel);
+  border: 3px solid var(--dourado);
+  border-radius: 16px 16px 2px 16px;
+  font: 700 1rem/1.3 var(--letra-texto);
+  opacity: 0;
+  transform: scale(0.6);
+  transform-origin: bottom right;
+  transition: opacity 0.15s, transform 0.15s;
+  pointer-events: none;
+}
+
+.nala.a-miar .nala-balao {
+  opacity: 1;
+  transform: scale(1);
+}
+
+@keyframes abanar {
+  from { transform: rotate(-10deg); }
+  to   { transform: rotate(14deg); }
+}
+
+@keyframes piscar {
+  0%, 94%, 100% { transform: scaleY(1); }
+  97%           { transform: scaleY(0.1); }
+}
+
+@keyframes saltar {
+  40% { transform: translateY(-14px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nala-cauda,
+  .nala-olhos,
+  .nala.a-miar svg {
+    animation: none;
+  }
+}

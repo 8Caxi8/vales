@@ -35,28 +35,25 @@ function criarElemento(etiqueta, classe, texto) {
   return elemento;
 }
 
-// Recebe um objeto da lista e devolve o <article> correspondente.
 function criarCartao(vale) {
   const cartao = document.createElement("article");
   cartao.className = "cartao";
-  cartao.dataset.id = vale.id; // vai dar jeito amanhã, no "Resgatar"
-  cartao.dataset.categoria = vale.categoria;
+  cartao.dataset.id = vale.id;
+  cartao.dataset.categoria = vale.categoria; // o CSS escolhe o desenho por aqui
 
   const categoria = criarElemento("p", "cartao-categoria", vale.categoria);
+  const titulo = criarElemento("h3", "cartao-titulo", vale.titulo);
+  const descricao = criarElemento("p", "cartao-descricao", vale.descricao);
+  const preco = criarElemento("p", "cartao-preco", vale.preco);
+  const botao = criarElemento("button", "cartao-botao", "Resgatar"); // texto fixo
 
-  // TODO B: cria da mesma forma o titulo, a descricao, o preco e o botao.
-  // Pista: as etiquetas e as classes são as do <article> que escreveste em HTML.
-
-  // TODO C: acrescenta-os aqui, separados por vírgulas, na ordem em que aparecem.
-  cartao.append(categoria);
-
+  cartao.append(categoria, titulo, descricao, preco, botao);
   return cartao;
 }
 
-// ---------- 4. Pôr tudo na página ----------
-
 const catalogo = document.querySelector("#catalogo");
 
-// TODO D: percorre a lista "vales" e, para cada um, cria o cartão e
-// acrescenta-o ao catalogo.
-// Pista: for (const vale of vales) { ... }  e, lá dentro, catalogo.append(...)
+// Para cada vale da lista: cria o cartão e põe-no na página.
+for (const vale of vales) {
+  catalogo.append(criarCartao(vale));
+}
