@@ -138,10 +138,11 @@ nala.innerHTML = `
     <path d="M30 117H37" stroke="var(--branco)" stroke-width="8" stroke-linecap="round"/>
     <!-- cabeça de perfil, a olhar para cima -->
     <g transform="translate(39 37) rotate(-14) scale(0.88)">
-      <path d="M4 -17L11 -32L18 -13Z" fill="var(--castanho)" stroke="var(--castanho)" stroke-width="4" stroke-linejoin="round"/>
+      <path d="M5 -18C5 -26 8 -32 12 -34C16 -30 18 -23 18 -14Z" fill="var(--castanho)" stroke="var(--castanho)" stroke-width="2" stroke-linejoin="round"/>
       <path d="M0 -21C16 -21 25 -11 26 -1C33 2 33 13 24 17C17 22 8 22 0 22C-14 22 -24 13 -24 0S-14 -21 0 -21Z" fill="var(--pelo)"/>
-      <path d="M-18 -12L-13 -33L4 -19Z" fill="var(--castanho)" stroke="var(--castanho)" stroke-width="4" stroke-linejoin="round"/>
-      <path d="M-13 -17L-11 -27L-2 -19Z" fill="var(--rosa)"/>
+      <path d="M-15 -11C-17 -21 -13 -32 -6 -38C0 -33 4 -25 4 -14C-2 -9 -10 -8 -15 -11Z" fill="var(--pelo)"/>
+      <path d="M-14.5 -22C-13 -29 -10 -34 -6 -38C-1 -34 2 -28 3.3 -21C-2 -25 -9 -25 -14.5 -22Z" fill="var(--castanho)"/>
+      <path d="M-4.5 -33C0 -28 2.5 -21 2 -14.5C-1 -13 -3 -13 -4.5 -14C-3 -20 -3 -27 -4.5 -33Z" fill="var(--rosa)"/>
       <path d="M22 -11C25 -7 26 -4 26 -1C33 2 33 13 24 17C18 21 11 21 6 20C5 12 11 6 18 4C22 0 23 -6 22 -11Z" fill="var(--branco)"/>
       <path d="M8 -19L9 -12M14 -16L14 -10" stroke="var(--castanho)" stroke-width="2.6" stroke-linecap="round"/>
       <g class="nala-olhos-lado">
@@ -192,11 +193,15 @@ cama.innerHTML = `
           <path d="M72 130Q74 132 76 130Q78 132 80 130" stroke-width="1.5"/>
         </g>
         <g class="olhos-zangados">
-          <circle cx="63" cy="117" r="6" fill="var(--olhos)"/><circle cx="89" cy="117" r="6" fill="var(--olhos)"/>
-          <ellipse cx="64" cy="118" rx="2.2" ry="4" fill="#1d2a33"/><ellipse cx="88" cy="118" rx="2.2" ry="4" fill="#1d2a33"/>
-          <path d="M54 107L70 113M98 107L82 113" stroke="var(--escuro)" stroke-width="3.5" stroke-linecap="round"/>
-          <path d="M70 131Q76 127 82 131Q81 138 76 138T70 131Z" fill="#a83a42"/>
-          <path d="M72 130.5L73.5 134L75 130M77 130L78.5 134L80 130.5" fill="#fff"/>
+          <!-- amuada: pálpebras a meio, beicinho e bochechas cheias -->
+          <circle cx="62" cy="117" r="7" fill="var(--escuro)"/><circle cx="90" cy="117" r="7" fill="var(--escuro)"/>
+          <circle cx="62" cy="117" r="6" fill="var(--olhos)"/><circle cx="90" cy="117" r="6" fill="var(--olhos)"/>
+          <circle cx="63" cy="118" r="4" fill="#1d2a33"/><circle cx="89" cy="118" r="4" fill="#1d2a33"/>
+          <circle cx="64.5" cy="117.8" r="1.4" fill="#fff"/><circle cx="90.5" cy="117.8" r="1.4" fill="#fff"/>
+          <path d="M53 117C52 105 71 105 70.5 114Q62 113.5 53 117ZM81.5 114C81 105 100 105 99 117Q90 113.5 81.5 114Z" fill="var(--pelo)"/>
+          <path d="M54 116.5Q62 113.5 70 114M98 116.5Q90 113.5 82 114" stroke="var(--escuro)" stroke-width="2" stroke-linecap="round"/>
+          <ellipse cx="54" cy="126" rx="5.5" ry="3.5" fill="var(--rosa)"/><ellipse cx="98" cy="126" rx="5.5" ry="3.5" fill="var(--rosa)"/>
+          <path d="M71.5 133Q76 129 80.5 133" fill="none" stroke="var(--escuro)" stroke-width="1.8" stroke-linecap="round"/>
         </g>
       </g>
     </g>
@@ -279,10 +284,11 @@ andante.innerHTML = `
       <g class="tras"><path d="M42 46L43 66" stroke="var(--pelo)" stroke-width="13" stroke-linecap="round"/><path d="M43 70H48" stroke="var(--branco)" stroke-width="9" stroke-linecap="round"/></g>
       <g class="frente"><path d="M96 48L96 66" stroke="var(--pelo)" stroke-width="10" stroke-linecap="round"/><path d="M96 70H100" stroke="var(--branco)" stroke-width="9" stroke-linecap="round"/></g>
       <g transform="translate(108 30) scale(0.92)">
-      <path d="M4 -17L11 -32L18 -13Z" fill="var(--castanho)" stroke="var(--castanho)" stroke-width="4" stroke-linejoin="round"/>
+      <path d="M5 -18C5 -26 8 -32 12 -34C16 -30 18 -23 18 -14Z" fill="var(--castanho)" stroke="var(--castanho)" stroke-width="2" stroke-linejoin="round"/>
       <path d="M0 -21C16 -21 25 -11 26 -1C33 2 33 13 24 17C17 22 8 22 0 22C-14 22 -24 13 -24 0S-14 -21 0 -21Z" fill="var(--pelo)"/>
-      <path d="M-18 -12L-13 -33L4 -19Z" fill="var(--castanho)" stroke="var(--castanho)" stroke-width="4" stroke-linejoin="round"/>
-      <path d="M-13 -17L-11 -27L-2 -19Z" fill="var(--rosa)"/>
+      <path d="M-15 -11C-17 -21 -13 -32 -6 -38C0 -33 4 -25 4 -14C-2 -9 -10 -8 -15 -11Z" fill="var(--pelo)"/>
+      <path d="M-14.5 -22C-13 -29 -10 -34 -6 -38C-1 -34 2 -28 3.3 -21C-2 -25 -9 -25 -14.5 -22Z" fill="var(--castanho)"/>
+      <path d="M-4.5 -33C0 -28 2.5 -21 2 -14.5C-1 -13 -3 -13 -4.5 -14C-3 -20 -3 -27 -4.5 -33Z" fill="var(--rosa)"/>
       <path d="M22 -11C25 -7 26 -4 26 -1C33 2 33 13 24 17C18 21 11 21 6 20C5 12 11 6 18 4C22 0 23 -6 22 -11Z" fill="var(--branco)"/>
       <path d="M8 -19L9 -12M14 -16L14 -10" stroke="var(--castanho)" stroke-width="2.6" stroke-linecap="round"/>
       <g class="nala-olhos-lado">

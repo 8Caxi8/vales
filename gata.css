@@ -263,7 +263,7 @@
 }
 
 .com-gata.zangada .cama-gata {
-  animation: ronronar 0.05s linear infinite alternate;
+  animation: amuar 0.5s ease-in-out infinite alternate;
 }
 
 .cama .nala-balao {
@@ -504,6 +504,11 @@ body {
 @keyframes ronronar {
   from { transform: translateX(-1px); }
   to   { transform: translateX(1px); }
+}
+
+/* Amuada: enche-se de ar, como quem suspira. */
+@keyframes amuar {
+  to { transform: scale(1.03, 1.05); }
 }
 
 @keyframes flutuar {
