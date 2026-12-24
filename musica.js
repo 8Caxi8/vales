@@ -254,3 +254,12 @@ document.addEventListener("visibilitychange", () => {
 
 botaoSom.classList.toggle("desligado", !ligada);
 botaoSom.setAttribute("aria-label", "Ligar a música");
+
+// ---------- 4. A entrada na loja ----------
+
+// Os browsers só deixam tocar som depois de um toque: este botão é esse toque.
+window.addEventListener("load", () => {
+  prepararJanela("Miau! Bem-vindo à loja. Queres entrar?");
+  juntarBotao("janela-opcao", "Entrar na loja");
+  janela.showModal();
+});
