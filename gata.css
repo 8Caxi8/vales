@@ -1,4 +1,15 @@
-/* ---------- A Nala desenhada, sentada em cima da carta ---------- */
+/* ---------- A Nala: na carta, nos vales e na cama ---------- */
+
+/* As cores da gata, usadas na .nala e na .cama */
+:root {
+  --pelo: #e0c09c;
+  --castanho: #a47c5f;
+  --branco: #fffaf4;
+  --sombra: #e6d8c8;
+  --rosa: #f2b3ae;
+  --escuro: #4a3a32;
+  --olhos: #7db4d6;
+}
 
 .abertura {
   position: relative;  /* a gata posiciona-se em relação à carta */
@@ -7,13 +18,6 @@
 
 .nala {
   /* As cores da Nala, tiradas das fotos */
-  --pelo: #e0c09c;
-  --castanho: #a47c5f;
-  --branco: #fffaf4;
-  --sombra: #e6d8c8;
-  --rosa: #f2b3ae;
-  --escuro: #4a3a32;
-  --olhos: #7db4d6;
   position: absolute;
   right: 14px;
   bottom: calc(100% - 4px); /* pousa na borda de cima da carta */
@@ -36,6 +40,10 @@
   border-radius: 12px;
 }
 
+.nala[hidden] {
+  display: none;
+}
+
 /* A cauda abana e os olhos piscam, sempre. */
 .nala-cauda {
   transform-origin: 68px 102px;
@@ -48,7 +56,7 @@
 }
 
 /* Só quando se carrega nela. */
-.nala.a-miar svg {
+.nala.a-miar .sentada {
   animation: saltar 0.45s ease-out;
 }
 
@@ -79,7 +87,7 @@
   pointer-events: none;
 }
 
-.nala.a-miar .nala-balao {
+.a-miar .nala-balao {
   opacity: 1;
   transform: scale(1);
 }
@@ -98,10 +106,489 @@
   40% { transform: translateY(-14px); }
 }
 
+/* ---------- Em cima ou atrás de um vale ---------- */
+
+.catalogo {
+  position: relative; /* a gata posiciona-se em relação ao catálogo */
+}
+
+.nala.no-vale {
+  z-index: 1; /* à frente dos cartões, menos do que a esconde (z-index 2) */
+  right: auto;
+  bottom: auto;
+  width: 74px;
+  animation: chegar 0.35s ease-out;
+}
+
+.nala.no-vale .nala-balao {
+  right: 72px;
+  bottom: 34px;
+}
+
+.nala .so-cauda {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transform: translateY(100%);
+  transition: transform 0.3s ease-in;
+}
+
+.nala .sentada {
+  transition: transform 0.35s 0.25s ease-out; /* espera que a cauda desça */
+}
+
+/* Escondida: só se vê a cauda. A gata está mais abaixo, atrás do cartão. */
+.nala.escondida .sentada {
+  transform: translateY(100%);
+}
+
+.nala.escondida .so-cauda {
+  opacity: 1;
+  transform: none;
+  transform-origin: 52% 100%;
+  animation: abanar 1.6s ease-in-out infinite alternate;
+}
+
+.nala.descoberta .so-cauda {
+  opacity: 1;
+}
+
+/* ---------- A arranhar um vale ---------- */
+
+.nala .de-lado {
+  display: none;
+}
+
+.nala.arranhar .de-lado {
+  display: block;
+}
+
+.nala.arranhar .sentada,
+.nala.arranhar .so-cauda {
+  display: none;
+}
+
+.nala.arranhar {
+  width: 92px;
+}
+
+.nala.arranhar .nala-balao {
+  right: auto;
+  bottom: 96%;
+  left: 22px;
+  border-radius: 16px 16px 16px 2px;
+  transform-origin: bottom left;
+}
+
+.braco {
+  animation: esticar 0.22s ease-in-out infinite alternate;
+}
+
+.braco-b {
+  animation-direction: alternate-reverse;
+}
+
+.marcas path {
+  stroke-dasharray: 37;
+  animation: marcar 0.88s linear infinite;
+}
+
+.cauda-esticada {
+  transform-origin: 26px 100px;
+  animation: abanar 0.8s ease-in-out infinite alternate;
+}
+
+.marcas path:nth-child(2) {
+  animation-delay: -0.44s;
+}
+
+/* Apanhada: para de arranhar e dá um salto. */
+.nala.apanhada .braco,
+.nala.apanhada .marcas path {
+  animation-play-state: paused;
+}
+
+.nala.apanhada .de-lado {
+  animation: saltar 0.45s ease-out;
+}
+
+/* ---------- A cama ---------- */
+
+.cama {
+  position: relative;
+  display: block;
+  width: 190px;
+  margin: 24px auto -10px; /* pousa em cima do rodapé */
+  padding: 0;
+  background: none;
+  border: 0;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.cama svg {
+  display: block;
+  width: 100%;
+}
+
+.cama:focus-visible {
+  outline: 3px solid var(--tinta);
+  border-radius: 12px;
+}
+
+.cama-gata,
+.olhos-zangados,
+.zzz {
+  visibility: hidden;
+}
+
+.com-gata .cama-gata,
+.com-gata .zzz,
+.com-gata.zangada .olhos-zangados {
+  visibility: visible;
+}
+
+.com-gata.zangada .olhos-fechados,
+.com-gata.zangada .zzz {
+  visibility: hidden;
+}
+
+.com-gata .cama-gata {
+  transform-origin: 100px 150px;
+  animation: respirar 2.6s ease-in-out infinite alternate;
+}
+
+.com-gata.a-miar .cama-gata {
+  animation: ronronar 0.12s linear infinite alternate;
+}
+
+.com-gata.zangada .cama-gata {
+  animation: ronronar 0.05s linear infinite alternate;
+}
+
+.cama .nala-balao {
+  right: auto;
+  bottom: 88%;
+  left: 50%;
+  max-width: 230px;
+  border-radius: 16px;
+  transform: translateX(-50%) scale(0.6);
+  transform-origin: bottom center;
+}
+
+.cama.a-miar .nala-balao {
+  transform: translateX(-50%);
+}
+
+.zzz {
+  position: absolute;
+  top: 14%;
+  right: 2%;
+  color: var(--pinheiro);
+  font: 1.5rem var(--letra-titulo);
+}
+
+.zzz i {
+  display: inline-block;
+  font-style: normal;
+  animation: flutuar 2.4s ease-in-out infinite;
+}
+
+.zzz i:nth-child(2) { animation-delay: 0.4s; }
+.zzz i:nth-child(3) { animation-delay: 0.8s; }
+
+/* ---------- A andar ---------- */
+
+body {
+  position: relative;
+}
+
+.passadeira {
+  position: absolute;
+  z-index: 3;
+  inset: 0;
+  overflow: hidden; /* sai do ecrã sem alargar a página */
+  pointer-events: none;
+}
+
+.andante {
+  position: absolute;
+  left: 0;
+  padding: 0;
+  background: none;
+  border: 0;
+  cursor: pointer;
+  pointer-events: auto; /* a camada não apanha toques, mas a gata sim */
+  -webkit-tap-highlight-color: transparent;
+}
+
+.andante svg {
+  display: block;
+  width: 100%;
+  overflow: visible;
+  animation: balancar 0.24s ease-in-out infinite alternate;
+}
+
+.pata {
+  transform-box: fill-box;
+  transform-origin: 50% 0;
+  animation: passo 0.24s ease-in-out infinite alternate;
+}
+
+.pata-b {
+  animation-direction: alternate-reverse;
+}
+
+.andar-cauda {
+  transform-origin: 16px 58px;
+  animation: abanar 0.7s ease-in-out infinite alternate;
+}
+
+.andante[hidden] {
+  display: none;
+}
+
+/* Parada a meio do caminho, para falar. */
+.andante.parada svg,
+.andante.parada .pata {
+  animation-play-state: paused;
+}
+
+.andante.a-miar .nala-boca-aberta {
+  opacity: 1;
+}
+
+.andante .nala-balao {
+  right: auto;
+  bottom: 100%;
+  left: 50%;
+  border-radius: 16px;
+  transform: translateX(calc(-50% + var(--desvio, 0px))) scale(0.6);
+  transform-origin: bottom center;
+}
+
+.andante.a-miar .nala-balao {
+  transform: translateX(calc(-50% + var(--desvio, 0px)));
+}
+
+/* ---------- A correr: um galope ---------- */
+
+.andante .corrida,
+.andante.a-correr .passeio {
+  display: none;
+}
+
+.andante.a-correr .corrida {
+  display: block;
+  animation: none;
+}
+
+/* Todas as partes usam o mesmo ritmo: ora esticada no ar, ora encolhida no chão. */
+.galope,
+.tras,
+.frente,
+.cauda-ao-vento {
+  animation: 0.15s ease-in-out infinite alternate;
+}
+
+.galope {
+  transform-origin: 70px 76px;
+  animation-name: galopar;
+}
+
+.tras {
+  transform-origin: 43px 46px;
+  animation-name: patas-de-tras;
+}
+
+.frente {
+  transform-origin: 95px 46px;
+  animation-name: patas-da-frente;
+}
+
+.longe {
+  animation-delay: -0.04s; /* as patas mais distantes vão um nada adiantadas */
+}
+
+.cauda-ao-vento {
+  transform-origin: 36px 38px;
+  animation-name: esvoacar;
+}
+
+.po circle {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: levantar-po 0.3s ease-out infinite;
+}
+
+.po circle:nth-child(2) { animation-delay: -0.1s; }
+.po circle:nth-child(3) { animation-delay: -0.2s; }
+
+@keyframes galopar {
+  from { transform: translateY(1px) scaleX(0.92) rotate(2deg); }
+  to   { transform: translateY(-9px) scaleX(1.05) rotate(-3deg); }
+}
+
+@keyframes patas-de-tras {
+  from { transform: rotate(-42deg); }
+  to   { transform: rotate(62deg); }
+}
+
+@keyframes patas-da-frente {
+  from { transform: rotate(40deg); }
+  to   { transform: rotate(-64deg); }
+}
+
+@keyframes esvoacar {
+  from { transform: rotate(-10deg); }
+  to   { transform: rotate(8deg); }
+}
+
+@keyframes levantar-po {
+  from { transform: scale(0.3); opacity: 0.9; }
+  to   { transform: translate(-10px, -6px) scale(1.4); opacity: 0; }
+}
+
+/* ---------- O arranhão, por cima do ecrã todo ---------- */
+
+.arranhao {
+  position: fixed;
+  z-index: 20;
+  inset: 0;
+  display: none;
+  place-items: center;
+  pointer-events: none;
+}
+
+.arranhao.ativo {
+  display: grid;
+}
+
+.arranhao svg {
+  width: min(80vw, 420px);
+  fill: var(--vermelho);
+  stroke: var(--papel);
+  stroke-width: 3;
+  transform: rotate(14deg);
+  animation: arranhar 1.4s ease-out both;
+}
+
+@keyframes esticar {
+  from { transform: translate(1px, -9px); }
+  to   { transform: translate(-3px, 11px); }
+}
+
+@keyframes marcar {
+  0%   { stroke-dashoffset: 37; opacity: 0.9; }
+  45%  { stroke-dashoffset: 0; opacity: 0.9; }
+  100% { stroke-dashoffset: 0; opacity: 0; }
+}
+
+@keyframes passo {
+  from { transform: rotate(-24deg); }
+  to   { transform: rotate(24deg); }
+}
+
+@keyframes balancar {
+  to { transform: translateY(-2px); }
+}
+
+@keyframes chegar {
+  from { opacity: 0; }
+}
+
+@keyframes respirar {
+  to { transform: scaleY(1.04); }
+}
+
+@keyframes ronronar {
+  from { transform: translateX(-1px); }
+  to   { transform: translateX(1px); }
+}
+
+@keyframes flutuar {
+  0%, 100% { transform: translateY(0); opacity: 0.35; }
+  50%      { transform: translateY(-8px); opacity: 1; }
+}
+
+/* O clip-path descobre as garras de cima para baixo. */
+@keyframes arranhar {
+  0%   { clip-path: inset(0 0 100% 0); opacity: 1; }
+  20%  { clip-path: inset(0 0 0 0); opacity: 1; }
+  60%  { opacity: 1; }
+  100% { clip-path: inset(0 0 0 0); opacity: 0; }
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .nala-cauda,
-  .nala-olhos,
-  .nala.a-miar svg {
-    animation: none;
+  .nala *,
+  .cama * {
+    animation: none !important;
   }
+}
+
+/* ---------- Botão da música ---------- */
+
+.botao-som {
+  position: fixed;
+  z-index: 10;
+  top: 12px;
+  right: 12px;
+  width: 48px;
+  height: 48px;
+  padding: 11px;
+  color: var(--pinheiro);
+  background: var(--papel);
+  border: 3px solid var(--dourado);
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+.botao-som svg {
+  display: block;
+  width: 100%;
+}
+
+.botao-som .risco {
+  display: none;
+}
+
+.botao-som.desligado {
+  color: var(--cinza);
+}
+
+.botao-som.desligado .risco {
+  display: block;
+}
+
+.botao-som:focus-visible {
+  outline: 3px solid var(--tinta);
+  outline-offset: 2px;
+}
+
+
+/* ---------- A Nala em ponto grande, na janela ---------- */
+
+.janela {
+  text-align: center;
+}
+
+.janela .sentada {
+  display: block;
+  width: 170px;
+  margin: 0 auto 14px;
+  overflow: visible;
+  animation: aparecer 0.35s ease-out;
+}
+
+.janela .nala-boca-aberta {
+  opacity: 1;
+}
+
+.janela-preco {
+  margin-bottom: 18px;
+}
+
+@keyframes aparecer {
+  from { transform: translateY(40px) scale(0.6); opacity: 0; }
+  70%  { transform: translateY(-6px) scale(1.04); opacity: 1; }
 }

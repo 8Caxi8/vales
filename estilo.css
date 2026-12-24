@@ -131,7 +131,7 @@ main {
   flex-direction: column;
   overflow: hidden;
   padding: 50px 20px 20px;
-  background: var(--fundo, none) right 14px bottom 78px / 110px no-repeat var(--papel);
+  background: var(--papel);
   border-radius: 16px;
   box-shadow: 0 3px 10px rgb(23 71 58 / 18%);
 }
@@ -207,12 +207,18 @@ main {
   cursor: default;
 }
 
-.cartao[data-categoria="Casa"] { --fundo: url("./img/fundo-casa.svg"); }
-.cartao[data-categoria="Nala"] { --fundo: url("./img/fundo-nala.svg"); }
-.cartao[data-categoria="Família"] { --fundo: url("./img/fundo-familia.svg"); }
-.cartao[data-categoria="Cozinha"] { --fundo: url("./img/fundo-cozinha.svg"); }
-.cartao[data-categoria="Especial"] { --fundo: url("./img/fundo-especial.svg"); }
+/* Desenho de fundo por categoria. O cartão usa a imagem guardada em --fundo;
+   as regras seguintes escolhem-na pelo atributo data-categoria. */
+.cartao {
+  background: var(--fundo, none) right 14px bottom 78px / 110px no-repeat var(--papel);
+}
+
+.cartao[data-categoria="Casa"]     { --fundo: url("./img/fundo-casa.svg"); }
 .cartao[data-categoria="Passeios"] { --fundo: url("./img/fundo-passeios.svg"); }
+.cartao[data-categoria="Família"]  { --fundo: url("./img/fundo-familia.svg"); }
+.cartao[data-categoria="Cozinha"]  { --fundo: url("./img/fundo-cozinha.svg"); }
+.cartao[data-categoria="Nala"]     { --fundo: url("./img/fundo-nala.svg"); }
+.cartao[data-categoria="Especial"] { --fundo: url("./img/fundo-especial.svg"); }
 
 /* ---------- Carimbo ---------- */
 
@@ -288,4 +294,47 @@ main {
   color: var(--papel);
   background: var(--pinheiro);
   text-align: center;
+}
+
+/* ---------- Janela da Segunda Via ---------- */
+
+.janela {
+  width: min(90vw, 360px);
+  max-height: 80vh;
+  padding: 24px 20px;
+  color: var(--tinta);
+  background: var(--papel);
+  border: 4px solid var(--dourado);
+  border-radius: 16px;
+}
+
+.janela::backdrop {
+  background: rgb(23 71 58 / 75%);
+}
+
+.janela-titulo {
+  margin-bottom: 16px;
+  color: var(--vermelho);
+  font-size: 1.625rem;
+}
+
+.janela button {
+  display: block;
+  width: 100%;
+  min-height: 48px;
+  margin-top: 10px;
+  border: 0;
+  border-radius: 24px;
+  font: 700 1.0625rem var(--letra-texto);
+  cursor: pointer;
+}
+
+.janela-opcao {
+  color: var(--papel);
+  background: var(--pinheiro);
+}
+
+.janela-fechar {
+  color: var(--tinta);
+  background: var(--neve);
 }
