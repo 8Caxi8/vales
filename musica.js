@@ -257,9 +257,21 @@ botaoSom.setAttribute("aria-label", "Ligar a música");
 
 // ---------- 4. A entrada na loja ----------
 
+// Avisa só na primeira vez que este browser entra na loja.
+function avisarEntrada() {
+  try {
+    if (localStorage.getItem("ja-entrou")) return;
+    localStorage.setItem("ja-entrou", "sim");
+  } catch {
+    // sem memória, avisa em todas as entradas
+  }
+  avisar("", "Alguém entrou na loja pela primeira vez.", "A loja tem um cliente!");
+}
+
 // Os browsers só deixam tocar som depois de um toque: este botão é esse toque.
 window.addEventListener("load", () => {
   prepararJanela("Miau! Bem-vindo à loja. Queres entrar?");
-  juntarBotao("janela-opcao", "Entrar na loja");
+  janela.append(criarElemento("p", "janela-preco", "Na primeira visita, a Nala avisa a gerência de que chegaste."));
+  juntarBotao("janela-opcao", "Entrar na loja", avisarEntrada);
   janela.showModal();
 });

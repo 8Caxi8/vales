@@ -180,7 +180,7 @@ function abrirSegundaVia(segundaVia) {
 
 // ---------- 6. Aviso por email ----------
 
-function avisar(titulo, mensagem) {
+function avisar(titulo, mensagem, assunto = `Vale resgatado: ${titulo}`) {
   if (CHAVE_EMAIL === "") return;
 
   fetch("https://api.web3forms.com/submit", {
@@ -188,7 +188,7 @@ function avisar(titulo, mensagem) {
     headers: { "Content-Type": "application/json", Accept: "application/json" },
     body: JSON.stringify({
       access_key: CHAVE_EMAIL,
-      subject: `Vale resgatado: ${titulo}`,
+      subject: assunto,
       message: mensagem,
     }),
   })
